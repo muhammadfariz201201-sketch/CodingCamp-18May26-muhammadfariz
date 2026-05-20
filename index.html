@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">⚡</div>
+          <div>
+            <h1 class="title">Productivity Dashboard</h1>
+            <p class="subtitle">Stay focused. Stay organized.</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="themeToggle" class="icon-btn" type="button" title="Toggle theme">
+            Theme: Light
+          </button>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="greetingTitle">
+        <div class="card-header">
+          <h2 id="greetingTitle">Welcome</h2>
+          <div class="badge" id="greetingDate">—</div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1.2fr 0.8fr; align-items: start;">
+          <div>
+            <p class="label">Greeting</p>
+            <p class="title" style="font-size: 22px; margin-top: 4px; margin-bottom: 0" id="greetingText">
+              —
+            </p>
+
+            <div class="help">Your name is saved in Local Storage.</div>
+          </div>
+
+          <div>
+            <p class="label">Current time</p>
+            <div class="inline" style="justify-content: flex-end">
+              <div class="badge" style="font-size: 14px;">🕒 <span id="liveClock">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline" style="margin-top: 14px">
+          <label class="sr-only" for="nameInput">Enter your name</label>
+          <input
+            id="nameInput"
+            type="text"
+            placeholder="Enter your name"
+            autocomplete="name"
+            maxlength="30"
+          />
+          <button id="nameSaveBtn" class="primary" type="button">Save</button>
+        </div>
+      </section>
+
+      <main class="grid" style="margin-top: 16px">
+        <!-- Pomodoro -->
+        <section class="card" aria-labelledby="pomodoroTitle">
+          <div class="card-header">
+            <h2 id="pomodoroTitle">Pomodoro Focus Timer</h2>
+            <span class="badge">Focus</span>
+          </div>
+
+          <div class="inline" style="justify-content: space-between; align-items: end;">
+            <div>
+              <p class="label">Duration</p>
+              <div class="inline">
+                <input
+                  id="pomodoroDuration"
+                  type="number"
+                  min="1"
+                  max="180"
+                  value="25"
+                  aria-label="Timer duration in minutes"
+                />
+                <div class="suffix">minutes</div>
+              </div>
+            </div>
+
+            <div style="min-width: 160px; text-align: right">
+              <p class="label">Status</p>
+              <div class="badge" id="pomodoroStatus">Ready</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between;">
+              <p class="label" style="margin-bottom: 6px">Time left</p>
+              <p class="label" style="margin-bottom: 6px" id="pomodoroAssist"></p>
+            </div>
+            <div style="font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px;" id="pomodoroDisplay">
+              25:00
+            </div>
+            <div style="height: 10px; background: rgba(79, 70, 229, 0.10); border-radius: 999px; border: 1px solid var(--border); overflow: hidden;">
+              <div id="pomodoroProgress" style="height: 100%; width: 0%; background: linear-gradient(135deg, var(--primary), var(--primary-2)); transition: width 200ms ease;"></div>
+            </div>
+          </div>
+
+          <div class="inline" style="margin-top: 14px">
+            <button id="pomodoroStart" class="primary" type="button">Start</button>
+            <button id="pomodoroPause" class="secondary" type="button" disabled>Pause</button>
+            <button id="pomodoroReset" class="ghost" type="button">Reset</button>
+          </div>
+
+          <p class="help">Tip: change duration before starting. Timer updates smoothly every second.</p>
+        </section>
+
+        <!-- To-Do -->
+        <section class="card" aria-labelledby="todoTitle">
+          <div class="card-header">
+            <h2 id="todoTitle">To-Do List</h2>
+            <span class="badge">Plan</span>
+          </div>
+
+          <div class="inline" style="gap: 10px">
+            <label class="sr-only" for="todoInput">Add a task</label>
+            <input id="todoInput" type="text" placeholder="Add a task (e.g., Read 20 pages)" maxlength="80" />
+            <button id="todoAddBtn" class="secondary" type="button">Add</button>
+          </div>
+
+          <div class="help">Duplicate tasks are prevented (case-insensitive).</div>
+
+          <div id="todoList" style="margin-top: 12px" class="todo-list" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <!-- Quick Links -->
+      <section class="card" style="margin-top: 16px" aria-labelledby="linksTitle">
+        <div class="card-header">
+          <h2 id="linksTitle">Quick Links</h2>
+          <span class="badge">Favorites</span>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end">
+          <div>
+            <p class="label">Link name</p>
+            <input id="linkNameInput" type="text" placeholder="e.g., Google" maxlength="40" />
+          </div>
+          <div>
+            <p class="label">URL</p>
+            <input id="linkUrlInput" type="url" placeholder="https://www.google.com" maxlength="200" />
+          </div>
+          <button id="linkAddBtn" class="primary" type="button">Add</button>
+        </div>
+
+        <div id="linksList" style="margin-top: 12px" class="links-list" aria-live="polite"></div>
+      </section>
+
+      <footer class="help" style="text-align:center; margin-top: 18px">Built with HTML + CSS + Vanilla JavaScript • Uses Local Storage</footer>
+    </div>
+  </body>
+
+  <script src="js/script.js"></script>
+</html>
+
